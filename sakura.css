@@ -1,0 +1,116 @@
+/* ==========================================
+   Sakura Pink Theme - GamePad Viewer
+   ========================================== */
+
+:root{
+    --sakura-main: #f7b6d2;
+    --sakura-light: #ffd8ea;
+    --sakura-dark: #ec7db3;
+    --accent: #ffffff;
+    --pressed: #ff5ea8;
+}
+
+/* Background */
+body{
+    background: transparent !important;
+}
+
+/* Controller Body */
+.controller,
+.base,
+.gamepad{
+    filter:
+        drop-shadow(0 0 12px rgba(255,150,210,.8))
+        drop-shadow(0 0 28px rgba(255,120,190,.5));
+}
+
+/* Face Buttons */
+.button{
+    background: rgba(255,220,235,.95) !important;
+    border: 2px solid var(--sakura-dark);
+    border-radius: 50%;
+    transition: .08s;
+}
+
+.button.pressed,
+.pressed.button{
+    background: var(--pressed) !important;
+    box-shadow:
+        0 0 15px var(--pressed),
+        0 0 30px rgba(255,94,168,.6);
+    transform: scale(.95);
+}
+
+/* D-Pad */
+.dpad *,
+.direction{
+    background: var(--sakura-main) !important;
+}
+
+.direction.pressed{
+    background: var(--pressed) !important;
+}
+
+/* Analog Sticks */
+.stick,
+.analog{
+    background: #ffe5f2 !important;
+    border: 3px solid var(--sakura-dark);
+    box-shadow: 0 0 12px rgba(255,170,215,.7);
+}
+
+/* Triggers */
+.trigger,
+.shoulder{
+    background: var(--sakura-light) !important;
+}
+
+.trigger.pressed,
+.shoulder.pressed{
+    background: var(--pressed) !important;
+}
+
+/* Touchpad */
+.touchpad{
+    background: linear-gradient(
+        135deg,
+        #ffd8ea,
+        #f7b6d2
+    );
+    border: 2px solid white;
+}
+
+/* Cherry Blossom Decorations */
+body::before{
+    content:"🌸 🌸 🌸";
+    position:absolute;
+    top:10px;
+    left:15px;
+    font-size:24px;
+    opacity:.8;
+}
+
+body::after{
+    content:"🌸";
+    position:absolute;
+    right:25px;
+    bottom:20px;
+    font-size:34px;
+    opacity:.8;
+}
+
+/* Optional Text */
+.controller::after{
+    content:"ICON";
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:18px;
+    font-family:"Trebuchet MS",sans-serif;
+    font-size:18px;
+    font-weight:bold;
+    color:white;
+    text-shadow:
+        0 0 8px #ff77bb,
+        0 0 18px #ff9bd0;
+}
